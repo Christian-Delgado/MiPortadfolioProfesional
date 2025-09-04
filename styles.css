@@ -1,0 +1,15 @@
+/* selectores de etiqueteas html */
+section{
+    color: green;
+    font-family: verdana;
+}
+/* selectores de tipo clases son adecuados para reutilizar estilos en varias partes*/
+.texto{
+    color: yellow;
+    font-size: 50%;
+}
+/* selectores de tipo id son adecuados para estilos que solo se aplicaran a un solo elemento */
+#titulo{
+    color: purple;
+    border: 2px solid black;
+}

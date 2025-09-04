@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+</head>
+<body>
+    <h2>Pongamonos en contacto</h2>
+    <form action="" method="post">
+        <label for="">Tipo de tratamiento</label>
+        <input list="tratamiento" name="tratamiento" id="">
+        <datalist id="tratamiento">
+            <option value="Señor">
+            <option value="Joven">
+            <option value="Señora">
+            <option value="Señorita">
+        </datalist> <br><br>
+        <label for="">Ingrese su nombre</label>
+        <input type="text" name="nombreUsuario" id="nombreUsuario"> <br><br>
+        <label for="">Numero de telefono</label>
+        <input type="number" name="telefono" id="telefono"> <br><br>
+        <label for="correo">Correo electronico</label>
+        <input type="email" name="correo" id="correo"> <br><br>
+        <label for="">Por favor indique el tipo de producto a cotizar</label> <br>
+        <label for="movil">Aplicacion movil</label>
+        <input type="checkbox" name="movil" id="">
+        <label for="">Aplicacion web</label>
+        <input type="checkbox" name="web" id="">
+        <label for="">Aplicacion de escritorio</label>
+        <input type="checkbox" name="standalone" id=""> <br><br>
+        <label for="pago">metodo de pago preferido</label> <br>
+        <label for="pago">Efectivo</label>
+        <input type="radio" name="metodo" id="" value="efectivo">
+        <label for="pago">Tarjeta de credito</label>
+        <input type="radio" name="metodo" id="" value="tarjeta">
+        <label for="pago">Nequi</label>
+        <input type="radio" name="metodo" id="" value="Nequi"> <br><br>
+        <label for="mensaje">Dejanos tus requerimientos</label> <br>
+        <textarea name="mensaje" id="mensaje" cols="35" rows="8"></textarea> <br><br>
+        <input type="submit" onclick="guardarTxt()" value="Enviar">
+    </form>
+    <script>
+        function guardarTxt(){
+            //Obtener los valores de los campos
+            var nombre = document.getElementById('nombreUsuario').value;
+            var telefono = document.getElementById('telefono').value;
+            var correo = document.getElementById('correo').value;
+            var mensaje = document.getElementById('mensaje').value;
+            // Crear el texto a guardar
+            var texto = "Nombre: " + nombre + "\nTelefono: " + telefono 
+            + "\nCorreo: " + correo + "\nMensaje: " + mensaje;
+            // Crear el archivo
+            var blob = new Blob([texto], {type: "text/plain;charset=utf-8"});
+            // Crear el enlace de descarga
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'contacto.txt'; // Nombre del archivo a descargar
+            document.body.appendChild(a); // Añadir el enlace al DOM
+            a.click(); // Simular clic en el enlace
+            document.body.removeChild(a); // Eliminar el enlace del DOM
+            URL.revokeObjectURL(url); // Liberar la URL del objeto
+        }
+    </script>
+</body>
+</html>
